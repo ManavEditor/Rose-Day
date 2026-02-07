@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Day🌹</title>
+    <style>
+        body {
+            background-color: #C8A2C8; /* Lilac */
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            touch-action: none; /* Prevents scrolling while interacting */
+        }
+
+        /* Full Screen Image Tag Styling */
+        .bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.6; /* Blends with the Lilac background */
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: -1;
+        }
+
+        /* Centering Logic */
+        #game-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .envelope {
+            font-size: 120px;
+            cursor: pointer;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.2));
+            animation: float 2s ease-in-out infinite;
+            transition: 0.3s;
+        }
+
+        /* The Message Card */
+        #message-card {
+            display: none;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px 30px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            max-width: 400px;
+            width: 85%;
+            color: white;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            animation: cardAppear 0.8s ease-out;
+        }
+
+        h1 { font-size: 28px; margin-bottom: 15px; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
+        p { font-size: 18px; line-height: 1.6; text-shadow: 1px 1px 5px rgba(0,0,0,0.3); }
+        .bold-text { color: #fff; font-weight: bold; }
+
+        /* Falling & Sparkle Styles */
+        .falling-item {
+            position: fixed;
+            top: -10%;
+            z-index: 5;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            color: #fff;
+            font-size: 12px;
+            z-index: 999;
+            animation: sparkleAnim 0.8s linear forwards;
+        }
+
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes cardAppear { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+        @keyframes sparkleAnim { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(0) translateY(20px); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+     <div class="overlay"></div>
+
+    <div id="game-wrapper">
+        <div id="start-screen">
+            <div class="envelope" onclick="revealGift()">💌</div>
+            <p style="color: white; font-weight: bold; font-size: 22px; margin-top: 20px; text-shadow: 0 0 10px rgba(0,0,0,0.5);">
+                Happy Rose Day, Vaibhavi ✨
+            </p>
+        </div>
+
+        <div id="message-card">
+            <div style="font-size: 60px; margin-bottom: 10px;">🌹</div>
+            <h1>Happy Rose Day, Vaibhavi ✨</h1>
+            <p>
+                Like this rose, may your smile always <span class="bold-text">bloom bright</span>, 
+                your heart stay soft, and your life stay filled with love and happiness. 
+                <br><br>
+                You’re <span class="bold-text">rare, beautiful, and unforgettable</span>—just like a perfect rose.
+            </p>
+            <div style="font-size: 30px;">❤️</div>
+        </div>
+    </div>
+
+    <script>
+        // Sparkle Trail Script
+        document.addEventListener('mousemove', (e) => { createSparkle(e.clientX, e.clientY); });
+        document.addEventListener('touchmove', (e) => { createSparkle(e.touches[0].clientX, e.touches[0].clientY); });
+
+        function createSparkle(x, y) {
+            const sp = document.createElement('div');
+            sp.className = 'sparkle';
+            sp.innerHTML = '✨';
+            sp.style.left = x + 'px';
+            sp.style.top = y + 'px';
+            document.body.appendChild(sp);
+            setTimeout(() => sp.remove(), 800);
+        }
+
+        function revealGift() {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('message-card').style.display = 'block';
+            setInterval(spawnItem, 350); 
+        }
+
+        function spawnItem() {
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            const icons = ['🌹', '❤️', '🌸', '✨', '💜'];
+            item.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            item.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), 6000);
+        }
+    </script>
+</body>
+</html>
